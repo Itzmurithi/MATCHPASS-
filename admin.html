@@ -108,6 +108,18 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     if (!response.ok) throw new Error(data.msg || data.message || "Login failed");
 
     accessToken = data.access_token;
+    const testAdmin = await fetch(URL + "/rest/v1/rpc/is_match_admin", {
+  method: "POST",
+  headers: {
+    "apikey": KEY,
+    "Authorization": "Bearer " + accessToken,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({})
+});
+
+const adminResult = await testAdmin.text();
+alert("Admin verification: " + adminResult);
     alert("Your logged-in user ID is: " + data.user.id);
 
     const check = await fetch(
