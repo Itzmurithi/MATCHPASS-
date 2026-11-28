@@ -347,7 +347,10 @@ document.getElementById("matchForm").addEventListener("submit", async function(e
       body: JSON.stringify(match)
     });
 
-    if (!response.ok) throw new Error(await response.text());
+    const resultText = await response.text();
+console.log("MATCH INSERT RESPONSE:", response.status, resultText);
+
+if (!response.ok) throw new Error("HTTP " + response.status + ": " + resultText);
 
     alert("Match added successfully!");
     document.getElementById("matchForm").reset();
